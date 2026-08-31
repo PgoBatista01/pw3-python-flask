@@ -112,8 +112,8 @@ def init_app(app):
                 games= Game.query.all()            
                 return render_template('estoque.html',games=games)
             
-            @app.route('/estoque_console', methods=['GET','POST'])
-            def estoque_console():
+            @app.route('/estoque_consoles', methods=['GET','POST'])
+            def estoque_consoles():
                 #condição para verificar se o usuário está enviando uma requisição post (Cadastro)
                 if request.method=='POST':
                     #realiza o cadastro
@@ -126,7 +126,7 @@ def init_app(app):
                     db.session.add(newconsole)
                 #confirmação
                     db.session.commit()
-                    return redirect(url_for('estoque_console'))
+                    return redirect(url_for('estoque_consoles'))
                 
                  #selecionando todos os jogos da tabela
                 consoles= Console.query.all()            
