@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <h1 class="text-center">Chat Jogadores</h1>
+    <hr>
+
+    <div
+        class="chat border rounded p-3 mb-3"
+        id="chat"
+        style="height: 350px; overflow-y: auto;"
+    >
+        <!-- AS MENSAGENS APARECEM AQUI -->
+    </div>
+
+    <input
+        type="text"
+        id="msg"
+        class="form-control"
+        placeholder="Digite sua mensagem"
+        autocomplete="off"
+    >
+
+    <button
+        onclick="sendMsg()"
+        class="btn btn-primary btn-lg w-100 mt-2"
+    >
+        Enviar
+    </button>
+</div>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+<script>
+    const nickname = {{ nickname | tojson }};
+    const socket = io();
+
+    socket.on("connect", () => {
+        socket.emit("join", {
+            nickname: nickname
+        });
+    });
+
+    socket.on("join", data => {
+        const chat = document.getElementById("chat");
+        const p = document.createElement("p");
+
+        p.textContent = `${data.nickname} entrou no chat.`;
+        chat.appendChild(p);
+        chat.scrollTop = chat.scrollHeight;
+    });
+
+    socket.on("showmsg", data => {
+        const chat = document.getElementById("chat");
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+
+        strong.textContent = `${data.nickname}: `;
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(data.msg));
+
+        chat.appendChild(p);
+        chat.scrollTop = chat.scrollHeight;
+    });
+
+    function sendMsg() {
+        const msgInput = document.getElementById("msg");
+        const sentMsg = msgInput.value.trim();
+
+        if (!sentMsg) return;
+
+        socket.emit("msg", {
+            msg: sentMsg,
+            nickname: nickname
+        });
+
+        msgInput.value = "";
+        msgInput.focus();
+    }
+
+    document.getElementById("msg").addEventListener(
+        "keypress",
+        function (e) {
+            if (e.key === "Enter") {
+                sendMsg();
+            }
+        }
+    );
+</script>
+
+{% endblock %}

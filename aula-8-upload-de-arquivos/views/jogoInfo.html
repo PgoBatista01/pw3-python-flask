@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="background-color: #f0f0f0; border-radius: 8px;">
+    <div class="row">
+        <div class="col-md-6 m-auto">
+            <a href="{{url_for('apigames')}}" class="btn btn-dark">VOLTAR PARA TODOS OS JOGOS</a>>
+                <br><br>
+                <div class="card">
+                    <img src="{{jogoInfo.thumbnail}}">
+                    <div class="card-body m-auto">
+                        <h3>{{jogoInfo.title}}</h3>
+                        <p>Genero: {{jogoInfo.genre}}</p>
+                        <p>Descrição: {{jogoInfo.short_description}}</p>
+                        <p>Plataforma: {{jogoInfo.platform}}</p>
+                        <p>Editora: {{jogoInfo.publisher}}</p>
+                        <p>Data de lamçamento: {{jogoInfo.release_date}}</p>
+                        <!--BOTÃO PARA JOGAR-->
+                        <a href="{{jogoInfo.game_url}}" class="btn btn-danger">JOGAR AGORA</a>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
